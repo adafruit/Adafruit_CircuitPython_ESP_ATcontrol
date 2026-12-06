@@ -251,6 +251,10 @@ class ESP_ATcontrol:
                 return int(reply[8:])
         raise RuntimeError("Bad response to CIPMUX?")
 
+    @cipmux.setter
+    def cipmux(self, mux: int) -> None:
+        self.at_response(f"AT+CIPMUX={mux:d}", timeout=3)
+
     def socket_connect(
         self,
         conntype: str,
